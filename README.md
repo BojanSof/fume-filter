@@ -17,10 +17,7 @@ A 3D-printed bench fume filter with two knobs for fan speed and work-light brigh
 | 1 each | ATtiny45-20PU (DIP-8), 78L05 regulator, 2N7000 and IRLZ44N MOSFETs |
 | 2 each | [B10K linear panel-mount pots](https://www.adafruit.com/product/562) and matching knobs. Check the bushings against the 7.2 mm panel holes. |
 | 1 set | Perfboard, hookup wire, resistors, capacitors and connectors shown in the [schematic](electronics/schematic.png) |
-| 1 set | PLA filament, activated carbon foam (about 122 × 122 × 10 mm), eight 4.9 × 1.5 mm magnets and [mounting hardware](mechanical/README.md#remaining-enclosure--assembly) |
-
-<a href="https://www.arctic.de/en/blog/p12-max"><img src="https://www.arctic.de/media/23/bf/01/1676893028/PR_P12_Max_Launch.jpg" alt="ARCTIC P12 Max fan product photo" width="270"></a>
-<a href="https://www.adafruit.com/product/562"><img src="https://cdn-shop.adafruit.com/970x728/562-04.jpg" alt="Adafruit 10 kΩ linear panel-mount potentiometer example" width="200"></a>
+| 1 set | PLA filament, activated carbon foam (about 122 × 122 × 10 mm), eight 4.9 × 1.5 mm magnets and [mounting hardware](mechanical/README.md#assembly-and-hardware) |
 
 Product reference photos from ARCTIC and Adafruit.
 
@@ -41,7 +38,7 @@ You can adapt the circuit or use a different controller. Keep the two PWM channe
 
 <img src="mechanical/imgs/exploded.png" alt="Exploded view of the housing, fan, filter, grille and other enclosure parts" width="620">
 
-Open the [STL files](mechanical/stl/) in your slicer. Print **two feet** and use the magnet coupon to check fit before printing the enclosure. See the [print and assembly notes](mechanical/README.md) for orientations and fasteners, or edit the [OpenSCAD model](mechanical/fume_filter.scad) to adapt the design.
+Open the [STL files](mechanical/stl/) in your slicer. Print **two feet** and use the magnet coupon to check fit before printing the enclosure. See the [print and assembly notes](mechanical/README.md) for fit and fasteners, or edit the [OpenSCAD model](mechanical/fume_filter.scad) to adapt the design.
 
 ## Firmware
 
