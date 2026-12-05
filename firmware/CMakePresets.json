@@ -1,0 +1,45 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base", "hidden": true, "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}"
+    },
+    {
+      "name": "avr-release", "inherits": "base",
+      "toolchainFile": "${sourceDir}/cmake/avr-gcc-toolchain.cmake",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "avr-debug", "inherits": "avr-release",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "native", "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    { "name": "usbasp", "inherits": "avr-release" },
+    {
+      "name": "arduinoisp", "inherits": "avr-release",
+      "cacheVariables": {
+        "AVR_PROGRAMMER": "stk500v1", "AVR_PORT": "/dev/ttyACM0",
+        "AVR_BAUD": "19200", "AVR_ISP_PERIOD": ""
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "avr-release", "configurePreset": "avr-release" },
+    { "name": "avr-debug", "configurePreset": "avr-debug" },
+    { "name": "native", "configurePreset": "native" },
+    { "name": "usbasp", "configurePreset": "usbasp" },
+    { "name": "arduinoisp", "configurePreset": "arduinoisp" }
+  ],
+  "testPresets": [
+    {
+      "name": "native", "configurePreset": "native",
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "error" }
+    }
+  ]
+}

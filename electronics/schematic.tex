@@ -1,0 +1,156 @@
+% Source-based electrical schematic. Build: pdflatex fume_filter.tex
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[siunitx,american]{circuitikz}
+\usetikzlibrary{arrows.meta,calc}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{182935}
+\definecolor{muted}{HTML}{546975}
+\definecolor{accent}{HTML}{176D75}
+\definecolor{rule}{HTML}{D0DDE2}
+\definecolor{pwr}{HTML}{A83D32}
+\tikzset{wire/.style={line width=.65pt,draw=ink},part/.style={draw=ink,line width=.65pt,fill=white},net/.style={font=\sffamily\scriptsize\bfseries,text=accent,inner sep=2pt},smallnote/.style={font=\sffamily\scriptsize,text=muted,align=left},sect/.style={font=\sffamily\bfseries\large,text=accent,anchor=west}}
+\newcommand{\nl}[3]{\node[net,anchor=#1] at (#2) {#3};}
+\newcommand{\gnd}[1]{\draw[wire] (#1) node[ground]{};}
+\newcommand{\dotat}[1]{\fill[ink] (#1) circle (1.5pt);}
+\begin{document}
+\begin{circuitikz}[x=1cm,y=1cm,font=\sffamily\small,color=ink, line width=.65pt]
+\path[use as bounding box] (0,0) rectangle (26,17.2);
+\fill[white] (0,0) rectangle (26,17.2);
+\node[anchor=west,font=\sffamily\bfseries\LARGE] at (.5,16.65) {Fume filter controller};
+\node[anchor=west,text=muted] at (.5,16.06) {ATtiny45 $\cdot$ independent fan and LED PWM $\cdot$ USB-C PD 12 V};
+\draw[rule] (.5,15.7)--(25.5,15.7);
+% Power section. Distinct 12 V and 5 V net labels; no connection other than regulator.
+\node[sect] at (.5,15.3) {01 / Power supply};
+\draw[part] (.7,12.9) rectangle (4.15,14.7);
+\node[align=center,font=\bfseries] at (2.25,14.45) {J1 / PD module};
+\node[smallnote,align=center] at (2.0,13.65) {USB-C input\\Request 12 V};
+\draw[wire] (4.15,14.2)--(5.0,14.2)--(10.0,14.2);
+\nl{south}{4.95,14.2}{+12V}
+\draw[wire] (4.15,13.3)--(4.65,13.3)--(4.65,12.55) node[ground]{};
+\node[font=\scriptsize,anchor=east] at (4.1,14.2) {VOUT};
+\node[font=\scriptsize,anchor=east] at (4.1,13.3) {GND};
+\draw (6.1,14.2) to[eC] (6.1,12.55) node[ground]{};
+\draw (8.35,14.2) to[C] (8.35,12.55) node[ground]{};
+\node[anchor=west,align=left,font=\scriptsize] at (6.6,13.35) {C1\\100 $\mu$F\\25 V};
+\node[anchor=west,align=left,font=\scriptsize] at (8.85,13.38) {C2\\330 nF};
+\dotat{6.1,14.2}\dotat{8.35,14.2}
+\draw[part] (10,13.45) rectangle (13.4,14.85);
+\node[font=\bfseries] at (11.7,14.54) {U2 / 78L05};
+\node[anchor=west,font=\scriptsize] at (10.08,14.2) {IN};
+\node[anchor=east,font=\scriptsize] at (13.32,14.2) {OUT};
+\node[font=\scriptsize] at (11.7,13.68) {GND};
+\draw[wire] (11.7,13.45)--(11.7,12.55) node[ground]{};
+\draw[wire] (13.4,14.2)--(19.4,14.2);
+\nl{south}{19.4,14.2}{+5V}
+\draw (15,14.2) to[C] (15,12.55) node[ground]{};
+\draw (17.4,14.2) to[eC] (17.4,12.55) node[ground]{};
+\node[anchor=west,align=left,font=\scriptsize] at (15.5,13.38) {C3\\100 nF};
+\node[anchor=west,align=left,font=\scriptsize] at (17.9,13.38) {C4\\4.7 $\mu$F / 10 V};
+\dotat{15,14.2}\dotat{17.4,14.2}
+\node[smallnote,text width=5.2cm] at (22.3,13.65) {External 78L05 powers logic only.\par Fan and LED strip use +12V directly.\par Match regulator pinout to actual part.};
+\draw[rule] (.5,11.85)--(25.5,11.85);
+% Potentiometers
+\node[sect] at (.5,11.45) {02 / User controls};
+\draw[wire] (1.2,10.6)--(1.2,10.15);
+\nl{south}{1.2,10.6}{+5V}
+\draw (1.2,10.15) to[R] (1.2,8.65) -- (1.2,8.35) node[ground]{};
+\node[anchor=west,align=left,font=\scriptsize] at (1.7,10.1) {RV1 / B10K\\Fan speed};
+\draw[wire,-{Latex[length=2mm]}] (3.0,9.4)--(1.44,9.4);
+\draw[wire] (3,9.4)--(5.5,9.4);
+\nl{south east}{5.5,9.4}{FAN\_POT}
+\draw[wire] (1.2,7.2)--(1.2,6.75);
+\nl{south}{1.2,7.2}{+5V}
+\draw (1.2,6.75) to[R] (1.2,5.05)--(1.2,4.7) node[ground]{};
+\node[anchor=west,align=left,font=\scriptsize] at (1.7,6.75) {RV2 / B10K\\LED brightness};
+\draw[wire,-{Latex[length=2mm]}] (3,5.9)--(1.44,5.9);
+\draw (3,5.9) to[R,l_=\shortstack{R6\\1 k$\Omega$}] (4.8,5.9)--(5.95,5.9);
+\nl{south east}{5.95,5.9}{LED\_POT}
+\node[smallnote,anchor=west] at (1.65,4.35) {R6 isolates the pot from ISP SCK.};
+% MCU central section
+\node[sect] at (6.25,11.45) {03 / Microcontroller};
+\draw[part] (8.65,5.05) rectangle (13.35,10.2);
+\node[font=\bfseries] at (11,9.65) {U1 / ATtiny45-20PU};
+\node[font=\scriptsize,text=muted] at (11,9.25) {DIP-8 / internal 8 MHz};
+% VCC and GND
+\draw[wire] (11,10.2)--(11,10.8);
+\nl{south}{11,10.8}{+5V}
+\node[font=\scriptsize] at (11,10.42) {};
+\node[font=\scriptsize,anchor=north] at (11,10.18) {8 / VCC};
+
+% Dedicated bypass capacitor in open space, use separate net label
+
+\draw[wire] (11,5.05)--(11,4.55) node[ground]{};
+\node[font=\scriptsize,anchor=south] at (11,5.07) {4 / GND};
+% left pins and reset pullup
+\draw[wire] (8.65,8.9)--(6.85,8.9);
+\node[anchor=west,font=\scriptsize] at (8.76,8.9) {1 / RESET};
+\nl{south west}{6.85,8.9}{RESET}
+\draw (7.95,10.6) node[above,net]{+5V} to[R,l_=\shortstack{R1\\10 k$\Omega$}] (7.95,8.9);
+\dotat{7.95,8.9}
+\draw[wire] (8.65,7.8)--(6.85,7.8);
+\node[anchor=west,font=\scriptsize] at (8.76,7.8) {2 / PB3 (ADC3)};
+\nl{south west}{6.85,7.8}{FAN\_POT}
+\draw[wire] (8.65,6.65)--(6.85,6.65);
+\node[anchor=west,font=\scriptsize] at (8.76,6.65) {7 / PB2 (ADC1)};
+\nl{south west}{6.85,6.65}{LED\_POT}
+% right pins
+\foreach \y/\pin/\name in {8.9/{3 / PB4 (OC1B)}/{FAN\_PWM},7.8/{5 / PB0 (OC0A)}/{LED\_PWM},6.65/{6 / PB1 (MISO)}/{MISO}} {
+ \draw[wire] (13.35,\y)--(15.2,\y);
+ \node[anchor=east,font=\scriptsize] at (13.24,\y) {\pin};
+ \node[net,anchor=south east] at (15.2,\y) {\name};
+}
+% MCU bypass capacitor lower near MCU
+\draw (13.65,4.8) node[above,net]{+5V} to[C] (13.65,3.9) node[ground]{};
+\node[anchor=west,align=left,font=\scriptsize] at (14.15,4.42) {C5\\100 nF};
+% right drivers
+\node[sect] at (16,11.45) {04 / Load drivers};
+% fan MOSFET
+\node[nmos,bodydiode,anchor=G] (Q1) at (21,8.55) {};
+\draw (16.4,8.55) node[left,net]{FAN\_PWM} to[R,l=\shortstack{R2\\220 $\Omega$}] (19.45,8.55)--(Q1.G);
+\draw (19.45,8.55) to[R,l_=\shortstack{R3\\100 k$\Omega$}] (19.45,7.05) node[ground]{};
+\dotat{19.45,8.55}
+\draw[wire] (Q1.S)--++(0,-.35) node[ground]{};
+\node[font=\tiny,anchor=south east] at (Q1.D) {D};\node[font=\tiny,anchor=north east] at (Q1.S) {S};\node[font=\tiny,anchor=south east] at (Q1.G) {G};
+\node[anchor=west,align=left,font=\scriptsize] at (22.7,8.4) {Q1 / 2N7000\\Open-drain};
+\draw[part] (22.8,9.2) rectangle (25.4,11.05);
+\node[font=\bfseries\scriptsize] at (24.1,10.8) {J2 / P12 Max};
+\foreach \y/\pin in {10.46/{2 / +12 V},10.08/{1 / GND},9.7/{4 / PWM},9.33/{3 / TACH}} {\node[anchor=west,font=\scriptsize] at (22.91,\y) {\pin};}
+\draw[wire] (22.8,10.46)--(20.9,10.46);\nl{south west}{20.9,10.46}{+12V}
+\draw[wire] (22.8,10.08)--(22.1,10.08);\nl{south east}{22.1,10.08}{GND}
+\draw[wire] (Q1.D) |- (22.8,9.7);
+\draw[wire] (25.4,9.33)--(25.65,9.33);
+\draw[wire] (25.57,9.25)--(25.73,9.41) (25.57,9.41)--(25.73,9.25);
+\node[font=\scriptsize,anchor=west,text=muted] at (23.0,8.95) {TACH: NC};
+% LED MOSFET
+\node[nmos,bodydiode,anchor=G] (Q2) at (21,5.15) {};
+\draw (16.4,5.15) node[left,net]{LED\_PWM} to[R,l=\shortstack{R4\\220 $\Omega$}] (19.45,5.15)--(Q2.G);
+\draw (19.45,5.15) to[R,l_=\shortstack{R5\\100 k$\Omega$}] (19.45,3.85) node[ground]{};
+\dotat{19.45,5.15}
+\draw[wire] (Q2.S)--++(0,-.35) node[ground]{};
+\node[font=\tiny,anchor=south east] at (Q2.D) {D};\node[font=\tiny,anchor=north east] at (Q2.S) {S};\node[font=\tiny,anchor=south east] at (Q2.G) {G};
+\node[anchor=west,align=left,font=\scriptsize] at (22.7,4.9) {Q2 / IRLZ44N\\TO-220 / G-D-S};
+\draw[part] (22.8,5.75) rectangle (25.4,7.25);
+\node[font=\bfseries\scriptsize] at (24.1,7.0) {J3 / LED strip};
+\node[font=\scriptsize] at (24.1,6.62) {12 V / 18 LEDs};
+\node[anchor=west,font=\scriptsize] at (22.9,6.35) {+};
+\node[anchor=west,font=\scriptsize] at (22.9,5.98) {$-$};
+\node[font=\scriptsize] at (24.4,6.15) {4500 K};
+\draw[wire] (22.8,6.35)--(20.9,6.35);\nl{south west}{20.9,6.35}{+12V}
+\draw[wire] (Q2.D) |- (22.8,5.98);
+% ISP connector and notes
+\draw[rule] (.5,3.25)--(25.5,3.25);
+\node[sect] at (.5,2.85) {05 / ISP programming};
+\draw[part] (3.4,.55) rectangle (5.4,2.35);
+\node[font=\bfseries\scriptsize] at (4.4,2.12) {J4 / AVR ISP};
+\foreach \y/\a/\b/\na/\nb in {1.7/1/2/MISO/+5V,1.2/3/4/LED\_POT/LED\_PWM,.7/5/6/RESET/GND} {
+ \draw[wire] (3.4,\y)--(2.0,\y);\node[net,anchor=east] at (2.0,\y) {\na};
+ \draw[wire] (5.4,\y)--(6.4,\y);\node[net,anchor=west] at (6.4,\y) {\nb};
+ \node[font=\scriptsize,anchor=west] at (3.45,\y) {\a};\node[font=\scriptsize,anchor=east] at (5.35,\y) {\b};
+ \draw[wire] (4.05,\y) circle (1.6pt) (4.75,\y) circle (1.6pt);
+}
+\node[smallnote,anchor=north west,text width=8.1cm] at (9.2,2.55) {\textbf{PWM and assembly notes}\par Fan: nominal 25 kHz; gate polarity inverted.\par LED: nominal 3.906 kHz; active high.\par C5 close to U1 pins 8 and 4. All GND symbols are common.\par Matching net labels denote electrical connections.\par Disconnect loads for ISP. Avoid dual 5 V sources; isolate regulator output if using programmer power.};
+\node[smallnote,anchor=north west,text width=7.2cm] at (18,2.55) {\textbf{Supply limitation}\par Requires verified 12 V PD output. No UVLO/OVLO is included; 15 V is not safe for the loads.\par Check actual 78L05 and 2N7000 package pinouts.\par Design reviewed visually; not electrically bench-tested.};
+\end{circuitikz}
+\end{document}

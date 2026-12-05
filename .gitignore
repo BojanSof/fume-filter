@@ -1,0 +1,23 @@
+# CMake, Ninja, and CTest output
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+CTestTestfile.cmake
+cmake_install.cmake
+compile_commands.json
+build.ninja
+.ninja_deps
+.ninja_log
+Testing/
+
+# Compiler output and firmware images
+*.o
+*.obj
+*.a
+*.elf
+*.map
+*.hex
+!/firmware/release/fume-filter.hex
